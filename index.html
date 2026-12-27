@@ -205,7 +205,7 @@ async function store(){
 }
 const save=()=>{clearTimeout(tm);say('Saving…');tm=setTimeout(store,700)};
 const redo=()=>{render();panel();save()};
-function edit(on){ed=on;$('pan').hidden=!on;$('cz').hidden=on||!(!LIVE||location.hash=='#edit');render();if(on)panel()}
+function edit(on){ed=on;$('pan').hidden=!on;$('cz').hidden=on||LIVE;render();if(on)panel()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
   if(d.k){kind=d.k;render();return}
