@@ -4,7 +4,7 @@ window.SITE = {
   look: "bright",
   name: "Fahimuddin Shaik",
   intro: "Associate Professor of Electronics and Communication Engineering. I work on deep learning for medical imaging and on VLSI physical design, and I build free tools for students and researchers.",
-  photo: { src: "", place: "top", shape: "circle", y: 30, zoom: 1 },
+  photo: { src: "img/fahim.jpg", place: "top", shape: "circle", y: 30, zoom: 1 },
   contact: {
     email: "fahimaits@gmail.com",
     github: "https://github.com/fahim6285",
@@ -13,7 +13,7 @@ window.SITE = {
     scholar: "",
     linkedin: ""
   },
-  order: ["about", "apps", "research", "books", "career", "service", "awards"],
+  order: ["about", "apps", "research", "books", "career", "service", "gallery", "awards"],
   hidden: [],
   text: {
     about: "About",
@@ -38,6 +38,7 @@ window.SITE = {
     ieee: "IEEE and conference roles",
     guide: "Research guidance",
     service: "Reviewing, session chairing and talks",
+    gallery: "Gallery",
     reviewsub: "Journals I have reviewed for",
     chairsub: "Session chair",
     talksub: "Invited talks",
@@ -220,6 +221,10 @@ window.SITE = {
     { c: "Top 1.05%", n: "Digital image processing", d: "" },
     { c: "Top 1.81%", n: "Diabetic retinopathy", d: "Rank 720 of 39,778" },
     { c: "Top 2.08%", n: "Overall field productivity", d: "" }
+  ],
+  gallery: [
+    { src: "img/aishe-workshop.jpg", c: "AISHE state-level workshop for university nodal officers, Vijayawada, 26 October 2026" },
+    { src: "img/fahim.jpg", c: "Portrait" }
   ],
   awards: [
     { y: "2023", t: "Research Excellence Award", p: "AGAR, Tamil Nadu" }

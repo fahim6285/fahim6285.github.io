@@ -62,6 +62,7 @@ header nav a{flex:none;color:var(--hdt);text-decoration:none;padding:12px 11px;w
   <figure><img src="img/retina-chip.svg" width="760" height="760" alt="A disc that is half human retina with branching blood vessels and half microchip with routed copper wires"><figcaption><span>Retinal blood vessels</span><span>Chip routing</span></figcaption></figure>
 </div></section>
 <style>
+.gal{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;border-radius:10px;border:3px solid var(--hot);display:block}.gal figcaption{font-size:.9rem;color:var(--dim);margin-top:8px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,5vw,72px)}.ab p{font-size:clamp(19px,2vw,23px);line-height:1.5}.ab p+p{margin-top:16px}.ab p.sm{font-size:17px;color:var(--dim)}
 .ab .face{width:min(240px,60vw);height:min(240px,60vw);margin:22px 0 0;border:0}
@@ -167,10 +168,11 @@ service:()=>`<section class="band" id="service"><div class="in">${H('service')}<
 <div>${H('chairsub','h3','sub')}<ul class="rows n">${L('chairs',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('chairs','session')}</div></div>
 <div class="two" style="margin-top:44px"><div>${H('talksub','h3','sub')}<ul class="rows n">${L('talks',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('talks','talk')}</div>
 <div>${H('rolesub','h3','sub')}<ul class="rows n">${L('roles',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('roles','role')}</div></div></div></section>`,
+gallery:()=>`<section class="band" id="gallery"><div class="in">${H('gallery')}<ul class="gal">${L('gallery',(o,p)=>`<figure><img src="${E(o.src)}" alt="${E(o.c)}" loading="lazy">${T(p+'c',o.c,'figcaption')}</figure>`)}</ul></div></section>`,
 awards:()=>`<section class="band hot" id="awards"><div class="in">${H('awards')}<div style="margin-top:32px">${H('ranks','h3')}${H('ranks1','p')}</div><ul class="ranks">${L('ranks',(o,p)=>T(p+'c',o.c,'span','big')+T(p+'n',o.n,'b')+T(p+'d',o.d))}</ul>
 <div class="two"><div>${H('award1','h3','sub')}<ul class="rows n">${L('awards',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('awards','award')}</div>
 <div>${H('funded','h3','sub')}<ul class="rows">${S.funded.map((o,i)=>`<li style="grid-template-columns:minmax(0,1fr)"><div>${T(`funded.${i}.t`,o.t,'b')}${T(`funded.${i}.p`,o.p,'p')}</div>${tools('funded',i)}</li>`).join('')}</ul>${add('funded','project')}</div></div></div></section>`};
-const NAV={about:'About',apps:'Apps',research:'Research',books:'Books',career:'Experience',service:'Service',awards:'Awards'};
+const NAV={about:'About',apps:'Apps',research:'Research',books:'Books',career:'Experience',service:'Service',gallery:'Gallery',awards:'Awards'};
 const CON={email:'Email',github:'GitHub',orcid:'ORCID',scopus:'Scopus',scholar:'Google Scholar',linkedin:'LinkedIn'};
 const get=p=>p.split('.').reduce((o,k)=>o?.[k],S),set=(p,v)=>{const k=p.split('.'),l=k.pop();const o=k.reduce((o,x)=>o[x],S);o[l]=typeof o[l]=='number'?(+v.replace(/\D/g,'')||0):v};
 function render(){
