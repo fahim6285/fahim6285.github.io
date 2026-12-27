@@ -13,7 +13,7 @@ window.SITE = {
     scholar: "",
     linkedin: ""
   },
-  order: ["about", "apps", "research", "books", "career", "awards"],
+  order: ["about", "apps", "research", "books", "career", "service", "awards"],
   hidden: [],
   text: {
     about: "About",
@@ -37,6 +37,11 @@ window.SITE = {
     posts: "Positions",
     ieee: "IEEE and conference roles",
     guide: "Research guidance",
+    service: "Reviewing, session chairing and talks",
+    reviewsub: "Journals I have reviewed for",
+    chairsub: "Session chair",
+    talksub: "Invited talks",
+    rolesub: "Other conference and jury roles",
     awards: "Awards and funded projects",
     ranks: "ScholarGPS world rankings",
     ranks1: "From the 2024 and 2026 editions.",
@@ -154,6 +159,54 @@ window.SITE = {
     { y: "2019", t: "Vice-Chair, Young Professionals, IEEE Hyderabad Section" },
     { y: "2017 to now", t: "Coordinator, IEEE Student Branch" },
     { y: "2017 to 2018", t: "Treasurer, Young Professionals, IEEE Hyderabad Section" }
+  ],
+  reviews: [
+    { y: "2026", t: "Scientific Reports", p: "Springer Nature" },
+    { y: "2025", t: "IEEE Transactions on Computers", p: "IEEE" },
+    { y: "2025", t: "Chinese Journal of Electronics", p: "Peer review completed" },
+    { y: "2025", t: "Cancer Investigation", p: "Taylor & Francis" },
+    { y: "2025", t: "Signal, Image and Video Processing", p: "Springer" },
+    { y: "2025", t: "Discover Oncology", p: "Springer Nature" },
+    { y: "2025", t: "International Journal of Services, Economics and Management", p: "Inderscience, two manuscripts" },
+    { y: "2024", t: "The Journal of Supercomputing", p: "Springer, reviewer certificate" },
+    { y: "2022", t: "Symmetry", p: "MDPI" },
+    { y: "2022", t: "Computers, Materials & Continua (CMC)", p: "Tech Science Press" },
+    { y: "2019", t: "Australian Journal of Electrical and Electronics Engineering", p: "Taylor & Francis" },
+    { y: "2019", t: "Recent Patents on Computer Science", p: "Bentham Science" },
+    { y: "2019", t: "ICICCT 2019 (conference reviewer)", p: "BVRIT Hyderabad College of Engineering for Women" },
+    { y: "2012", t: "Conference reviewer", p: "IEEE IECBES, ICCNDT, ITS World Congress, IEEE ICCSII, IEEE ISBEIA, IEEE ISIEA, IEEE ICEOE, IEEE-IET CSNDSP, DEIS" },
+    { y: "Earlier", t: "Other journals", p: "Journal of Applied Science and Engineering; International Journal of Diabetes Research; Journal of Wireless Networking and Communications; International Journal of Computer Science Issues; International Journal of Software Engineering and Knowledge Engineering" }
+  ],
+  chairs: [
+    { y: "2025", t: "ICMISC 2025, CMR Institute of Technology, Hyderabad", p: "Session on Bio-Medical Imaging Technologies, 28 to 29 March" },
+    { y: "2024", t: "IEEE Consumer Life Tech Conference, CMR Institute of Technology, Hyderabad", p: "Session on AI Enabled Smart Electronics, 11 to 13 December" },
+    { y: "2024", t: "ICCIC 2024, Vasavi College of Engineering, Hyderabad", p: "Session on Medical Imaging using AI and ML, 29 to 30 November" },
+    { y: "2021", t: "ICCCMLA 2021, Goa (Springer)", p: "Special session chair and Program Chair, 21 to 22 August" },
+    { y: "2021", t: "3rd International Conference on Data Science, Machine Learning and Applications (ICDSMLA)", p: "Technical session chair, December" },
+    { y: "2012", t: "ICETT-2012, Kollam, Kerala", p: "Session chair, 20 to 21 February" },
+    { y: "2010", t: "ICMET 2010, Singapore", p: "Session chair, 10 to 12 September" }
+  ],
+  talks: [
+    { y: "2017", t: "Medical Imaging applications using MATLAB", p: "Invited lecture, IEEE ICRTEECT 2017" },
+    { y: "2024", t: "Mobile and Cellular Communication", p: "Guest lecture, Sri Mittapalli College of Engineering, Guntur, 14 December, for III B.Tech ECE" },
+    { y: "2013", t: "MATLAB Programming", p: "Lecture and demo, SIETK Puttur, February" },
+    { y: "2011", t: "Medical Imaging in Diabetes Mellitus", p: "Seminar, AICTE workshop on Pattern Recognition for Medicine, K.S. Rangasamy College of Technology, Tiruchengode" },
+    { y: "2009", t: "Probability Theory and Stochastic Processes", p: "Five-day guest lecture, CBIT Proddatur, October" }
+  ],
+  roles: [
+    { y: "2021", t: "Publication Chair", p: "National Conference on Sustainable Electronics and Applications (NC'SEA-21), August" },
+    { y: "2019", t: "Technical Committee Member", p: "ICCCMLA 2019, Goa, and ICDSMLA 2019, Hyderabad" },
+    { y: "2022", t: "Publication Chair", p: "Springer international conference on Recent Trends in Machine Learning, IoT, Smart Cities and Applications" },
+    { y: "2020", t: "Technical Programme Committee Member", p: "ICDSMLA, Hyderabad (Springer)" },
+    { y: "2020", t: "Jury Member", p: "SCERT Andhra Pradesh and Department of Science and Technology" },
+    { y: "2019", t: "Jury Member", p: "District-level science fair, Government of Andhra Pradesh" },
+    { y: "2017", t: "Publication Chair", p: "IEEE ICRTEECT, Recent Trends in Electrical, Electronics and Computing Technologies" },
+    { y: "2013", t: "Organizing Committee Member", p: "15th IEEE International Conference on Advanced Computing Technologies (ICACT-2013)" },
+    { y: "2012", t: "Technical Programme Committee Chair", p: "International Conference on Information Technology, System and Management (ICITSM 2012), Dubai" },
+    { y: "2012", t: "Advisory Board Member and Publicity Chair", p: "ICETT-2012, Kollam, Kerala" },
+    { y: "2011", t: "Technical Committee Member", p: "IEEE sponsored ICMET 2011, Dalian, China" },
+    { y: "2011", t: "Scientific Committee Member", p: "III Workshop on Technology for Healthcare and Healthy Lifestyle (WTHS11), Valencia, Spain" },
+    { y: "2011", t: "Advisory Board Member", p: "American Academic and Scholarly Research Center, New York" }
   ],
   guide: [
     { c: "5", n: "PhD scholars under supervision" },

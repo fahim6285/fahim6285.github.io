@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Fahimuddin Shaik</title>
-<meta name="claude:search" content="Personal academic website and portfolio. Visitors browse open-source web apps with screenshots, AI agents, code repositories, journal papers, books, patents, career, IEEE roles and awards. The owner can customize the photo, text, colors and sections in place. Bright white look with vivid orange and blue, and a half retina, half microchip illustration.">
+<meta name="description" content="Personal academic website and portfolio. Visitors browse open-source web apps with screenshots, AI agents, code repositories, journal papers, books, patents, career, IEEE roles and awards. The owner can customize the photo, text, colors and sections in place. Bright white look with vivid orange and blue, and a half retina, half microchip illustration.">
 <meta name="description" content="Fahimuddin Shaik: medical imaging, deep learning and VLSI research, with free open-source apps, AI agents, publications, books and patents.">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,13 +32,11 @@ button,.btn,input,select{font:inherit}:focus-visible{outline:3px solid var(--hot
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:20;background:var(--hd);color:var(--hdt);display:flex;align-items:center;gap:28px;padding:0 max(5vw,18px);height:60px}
+header{position:sticky;top:0;z-index:20;background:var(--hd);color:var(--hdt);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 max(5vw,18px);height:60px}
 header>a{color:var(--hdt);text-decoration:none;font:700 19px "Familjen Grotesk",sans-serif;white-space:nowrap}
 header nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 header nav a{flex:none;color:var(--hdt);text-decoration:none;padding:12px 11px;white-space:nowrap;font-size:16px}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:760px){header{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}header nav{margin:0 -11px;width:calc(100% + 22px)}html{scroll-padding-top:110px}}
-/* Some browser extensions add space inside sticky headers, which pushes the name and menu out of the bar */
-body>header{padding-block:0!important}@media(max-width:760px){body>header{padding-top:10px!important}}
 #top{background:var(--hero);color:var(--ht);overflow:hidden;position:relative}
 #top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(660px,86vh);gap:3vw}
 #top .say{padding:48px 0;position:relative;z-index:2}
@@ -165,10 +163,14 @@ books:()=>`<section class="band" id="books"><div class="in">${H('books','h2')}<d
 career:()=>`<section class="band soft" id="career"><div class="in">${H('career')}<div class="two" style="margin-top:32px"><div>${H('posts','h3','sub')}<ul class="rows">${L('career',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('career','position')}</div>
 <div>${H('ieee','h3','sub')}<ul class="rows">${L('ieee',(o,p)=>`${T(p+'y',o.y,'span','yr')}${T(p+'t',o.t,'b')}`)}</ul>${add('ieee','role')}</div></div>
 <div style="margin-top:52px">${H('guide','h3')}<ul class="nums">${L('guide',(o,p)=>T(p+'c',o.c,'div','big')+T(p+'n',o.n))}</ul></div></div></section>`,
+service:()=>`<section class="band" id="service"><div class="in">${H('service')}<div class="two" style="margin-top:32px"><div>${H('reviewsub','h3','sub')}<ul class="rows n">${L('reviews',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('reviews','journal')}</div>
+<div>${H('chairsub','h3','sub')}<ul class="rows n">${L('chairs',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('chairs','session')}</div></div>
+<div class="two" style="margin-top:44px"><div>${H('talksub','h3','sub')}<ul class="rows n">${L('talks',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('talks','talk')}</div>
+<div>${H('rolesub','h3','sub')}<ul class="rows n">${L('roles',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('roles','role')}</div></div></div></section>`,
 awards:()=>`<section class="band hot" id="awards"><div class="in">${H('awards')}<div style="margin-top:32px">${H('ranks','h3')}${H('ranks1','p')}</div><ul class="ranks">${L('ranks',(o,p)=>T(p+'c',o.c,'span','big')+T(p+'n',o.n,'b')+T(p+'d',o.d))}</ul>
 <div class="two"><div>${H('award1','h3','sub')}<ul class="rows n">${L('awards',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('awards','award')}</div>
 <div>${H('funded','h3','sub')}<ul class="rows">${S.funded.map((o,i)=>`<li style="grid-template-columns:minmax(0,1fr)"><div>${T(`funded.${i}.t`,o.t,'b')}${T(`funded.${i}.p`,o.p,'p')}</div>${tools('funded',i)}</li>`).join('')}</ul>${add('funded','project')}</div></div></div></section>`};
-const NAV={about:'About',apps:'Apps',research:'Research',books:'Books',career:'Experience',awards:'Awards'};
+const NAV={about:'About',apps:'Apps',research:'Research',books:'Books',career:'Experience',service:'Service',awards:'Awards'};
 const CON={email:'Email',github:'GitHub',orcid:'ORCID',scopus:'Scopus',scholar:'Google Scholar',linkedin:'LinkedIn'};
 const get=p=>p.split('.').reduce((o,k)=>o?.[k],S),set=(p,v)=>{const k=p.split('.'),l=k.pop();const o=k.reduce((o,x)=>o[x],S);o[l]=typeof o[l]=='number'?(+v.replace(/\D/g,'')||0):v};
 function render(){
@@ -208,7 +210,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
   if(d.k){kind=d.k;render();return}
   if(ed&&b.tagName=='A'&&(e.target.closest('[data-p]'))){e.preventDefault();return}
-  if(d.a){snap();const l=S[d.l],i=+d.i;if(d.a=='del')l.splice(i,1);else if(d.a=='up'&&i)l.splice(i-1,0,l.splice(i,1)[0]);else if(d.a=='add'){const o={};for(const k in JSON.parse(BASE)[d.l][0])o[k]=k=='u'?'':k=='y'?String(new Date().getFullYear()):'';['career','ieee','awards','books','pubs'].includes(d.l)?l.unshift(o):l.push(o)}redo()}
+  if(d.a){snap();const l=S[d.l],i=+d.i;if(d.a=='del')l.splice(i,1);else if(d.a=='up'&&i)l.splice(i-1,0,l.splice(i,1)[0]);else if(d.a=='add'){const o={};for(const k in JSON.parse(BASE)[d.l][0])o[k]=k=='u'?'':k=='y'?String(new Date().getFullYear()):'';['career','ieee','awards','books','pubs','reviews','chairs','talks','roles'].includes(d.l)?l.unshift(o):l.push(o)}redo()}
   if(d.look){snap();S.look=d.look;redo()}
   if(d.m){snap();const i=+d.m;S.order.splice(i-1,0,S.order.splice(i,1)[0]);redo()}
 });
