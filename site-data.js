@@ -6,7 +6,7 @@ window.SITE = {
   intro: "Associate Professor of Electronics and Communication Engineering. I work on deep learning for medical imaging and on VLSI physical design, and I build free tools for students and researchers.",
   photo: { src: "", place: "top", shape: "circle", y: 30, zoom: 1 },
   contact: {
-    email: "",
+    email: "fahimaits@gmail.com",
     github: "https://github.com/fahim6285",
     orcid: "https://orcid.org/0000-0001-6852-7851",
     scopus: "https://www.scopus.com/authid/detail.uri?authorId=36634845000",
