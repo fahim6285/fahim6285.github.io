@@ -53,6 +53,7 @@ window.SITE = {
   },
   apps: [
     { r: "orrery", n: "Orrery", k: "Visual apps", d: "Interactive 3D solar system with nearby stars and a galaxy viewer." },
+    { r: "human-atlas", n: "Human Atlas", k: "Visual apps", d: "Interactive 3D human anatomy atlas with twelve body systems, notes on each part and a quiz." },
     { r: "siflostudio", n: "SiFloStudio", k: "Technical apps", d: "VLSI physical design workbench: synthesis, timing, floorplanning, placement and routing." },
     { r: "pridhvideck", n: "PridhviDeck", k: "Visual apps", d: "3D Earth globe from space to street level, with satellite imagery, roads, rivers and cities." },
     { r: "pixelyze", n: "Pixelyze", k: "Technical apps", d: "Image analytics workbench with preprocessing, plots and Python export. Images stay on your computer." },
