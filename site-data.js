@@ -70,6 +70,7 @@ window.SITE = {
     { r: "rail-sentinel", n: "Rail Sentinel", k: "Technical apps", d: "Railway track safety simulator that detects dismantling and alerts stations." },
     { r: "citegrid", n: "CiteGrid", k: "Research and career helpers", d: "Compare papers in a literature matrix and export LaTeX, CSV or JSON." },
     { r: "resume-job-match-tailor", n: "Resume Job-Match Tailor", k: "Research and career helpers", d: "Check a resume against a job post and download an ATS-friendly Word or PDF file." },
+    { r: "ferry-run", n: "Ferry Run", k: "Games", d: "A free pixel-art platformer: four isles, sixteen stages and a warden at the end of each. Keyboard and touch controls." },
     { r: "wobble-isles", n: "Wobble Isles", k: "Games", d: "A free 3D block-world adventure for children, with no chat, no ads and nothing to buy." },
     { r: "github-made-simple", n: "GitHub Made Simple", k: "Learning guides", d: "A free beginner-to-moderate guide book to Git and GitHub, online and as a PDF." }
   ],
