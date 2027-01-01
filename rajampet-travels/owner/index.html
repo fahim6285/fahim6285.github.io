@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SLV Owner</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="SLV Owner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../assets/owner-192.png"><link rel="apple-touch-icon" href="../assets/owner-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#000;--blue:#000;--red:#b3131d;--line:#e0e0e0;--soft:#f3f3f3;--h:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:#fff;color:var(--navy);font:400 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.band{padding:22px max(4vw,16px)}.in{max-width:1080px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 18px;border:0;border-radius:8px;font:700 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.red{background:var(--red);color:#fff}.grn{background:#0c7a43;color:#fff}.lt{background:#ebebeb;color:var(--navy)}.blu{background:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+label{font-weight:600;display:block}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:3px;padding:8px 12px;border:1.5px solid #8c8c8c;border-radius:8px;background:#fff;color:var(--navy);font:400 17px/1.35 "Hanken Grotesk",system-ui,sans-serif}
+:focus-visible{outline:3px solid #276ef1;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding-block:10px!important}header .in{display:flex;align-items:center;gap:8px 16px}header img{width:58px;height:auto;display:block}
+header h1{font:700 clamp(18px,3vw,24px)/1.2 var(--h);margin-right:auto}header a{font-weight:600;padding:10px 0;text-underline-offset:4px}
+#sum{background:var(--blue);color:#fff}#sum dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0}
+#sum dt{font-weight:600;line-height:1.3}#sum dd{margin:0;font:700 clamp(23px,3.4vw,34px)/1.25 var(--h);font-variant-numeric:tabular-nums}
+@media(max-width:640px){#sum dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#add{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;min-height:58px}main{padding-bottom:70px}}
+</style>
+<header class="band"><div class="in"><img src="../assets/logo.png" width="360" height="352" alt="SLV"><h1>Owner desk</h1><a href="../">Website</a><button class="btn lt" id="inst" type="button" hidden>Install</button><button class="btn lt" id="out" type="button" hidden>Log out</button><button class="btn blu" id="add" type="button">Add a trip</button></div></header>
+<section id="sum" class="band" aria-label="Summary"><dl class="in">
+<div><dt>Trips today</dt><dd id="s1">0</dd></div><div><dt>To confirm</dt><dd id="s2">0</dd></div><div><dt>Fares this month</dt><dd id="s3">₹0</dd></div><div><dt>Balance to collect</dt><dd id="s4">₹0</dd></div></dl></section>
+
+<style>
+#in{background:var(--soft)}#in h2{font-size:22px;line-height:1.25}#in p{margin:2px 0 10px}
+#in .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}#paste{min-height:92px;margin:0;resize:vertical}
+#in .c{display:grid;gap:10px}@media(max-width:640px){#in .g{grid-template-columns:minmax(0,1fr)}#in .c{grid-template-columns:1fr 1fr}}
+</style>
+<main>
+<section id="in" class="band"><div class="in"><h2><label for="paste">Paste a customer’s WhatsApp message</label></h2><p>Copy the trip message that came from the website and paste it here. The trip form fills itself.</p>
+<div class="g"><textarea id="paste" placeholder="Hello SLV Tours &amp; Travels, I need a car…"></textarea><div class="c"><button class="btn blu" id="read" type="button">Fill the form</button><button class="btn lt" id="sample" type="button">Try a sample</button></div></div></div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:6px 16px;border:0;border-radius:8px;background:#ebebeb;color:var(--navy);font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}.tabs [aria-pressed=true]{background:var(--navy);color:#fff}
+#q{margin:0 0 0 auto;max-width:280px}@media(max-width:640px){#q{max-width:none}}
+#note{background:#ebebeb;border-radius:8px;padding:12px 16px;margin-bottom:16px}
+#list h2{font-size:22px;margin:28px 0 0;padding-bottom:6px;border-bottom:3px solid var(--navy)}
+.trip{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.trip .t{font-weight:700;font-size:23px;line-height:1.25}.trip h3{font-size:21px;line-height:1.3}
+.trip .m{font-weight:700;text-align:right;font-size:21px;line-height:1.3}.trip .m small{display:block;font-weight:400;font-size:16px}
+.trip .st{display:inline-block;font-size:15px;font-weight:700;border-radius:5px;padding:1px 9px;margin-top:4px}
+.st.new{background:var(--red);color:#fff}.st.confirmed{background:#cdeedb;color:#07502b}.st.done,.st.cancelled{background:#e4e4e4;color:#3d3d3d}
+.clash{color:#a80d17;font-weight:700}.trip .row{grid-column:2/-1;margin-top:8px}
+@media(max-width:640px){.trip .row .btn{flex:1 1 30%}.tabs{width:100%}.tabs button{flex:1;padding:6px 8px}.trip{grid-template-columns:minmax(0,1fr) auto}.trip .t{grid-column:1/-1}.trip .row{grid-column:1/-1}.trip .row .btn{padding:6px 14px}}
+.empty{padding:40px 0;max-width:36em}.empty h2{border:0!important;margin:0!important}
+</style>
+<section class="band"><div class="in"><p id="note" role="status" hidden></p>
+<div class="tools" id="tools"><div class="tabs" id="tabs"></div><input id="q" type="search" placeholder="Search name, place or number" aria-label="Search trips"></div>
+<div id="list"><p style="padding:24px 0">Opening your trips…</p></div></div></section>
+</main>
+
+<style>
+#dlg{border:0;border-radius:12px;padding:0;width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 20px);color:var(--navy);background:#fff}#dlg::backdrop{background:rgba(0,0,0,.6)}
+#dlg form{padding:22px clamp(16px,4vw,28px)}#dlg h2{font-size:26px;margin-bottom:12px}
+#dlg .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}#dlg .w{grid-column:1/-1}
+#dlg .end{position:sticky;bottom:0;background:#fff;padding:12px 0;margin:8px 0 -12px}#err{color:#a80d17;font-weight:700;margin-top:12px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate><h2 id="dt">Add a trip</h2><div class="f">
+<label>Customer name<input id="name" autocomplete="off"></label><label>Mobile number<input id="mobile" type="tel" inputmode="tel" autocomplete="off"></label>
+<label>Trip<select id="trip"><option>Outstation trip<option>Airport pick-up<option>Airport drop<option>Tour package<option>Local car rental</select></label><label>Journey<select id="way"><option>One way<option>Round trip</select></label>
+<label>From<input id="from" autocomplete="off"></label><label>To<input id="to" autocomplete="off"></label>
+<label>Date<input id="date" type="date"></label><label>Pick-up time<input id="time" type="time"></label>
+<label>Passengers<select id="people"><option>1<option>2<option>3<option>4<option>More than 4</select></label><label>Car<select id="car"><option value="">Not decided<option>White Etios<option>Grey Etios</select></label>
+<label>Fare (₹)<input id="fare" type="number" min="0" step="1" inputmode="numeric"></label><label>Paid so far (₹)<input id="paid" type="number" min="0" step="1" inputmode="numeric"></label>
+<label class="w">Status<select id="status"><option value="new">To confirm<option value="confirmed">Confirmed<option value="done">Completed<option value="cancelled">Cancelled</select></label>
+<label class="w">Notes<textarea id="notes" rows="2"></textarea></label></div>
+<p id="err" role="alert" hidden></p>
+<div class="row end"><button class="btn blu" id="save">Save trip</button><button class="btn lt" id="close" type="button">Close</button><button class="btn lt" id="del" type="button" style="margin-left:auto">Delete</button></div></form></dialog>
+
+<style>
+#reach{border:0;border-radius:8px;padding:26px 24px;width:min(420px,calc(100vw - 32px));color:#000;background:#fff}#reach::backdrop{background:rgba(0,0,0,.6)}
+#reach b{display:block;font-size:32px;line-height:1.2;user-select:all;overflow-wrap:anywhere}#reach p{margin:6px 0 18px}#reach .btn{min-height:48px}#reach .lt{background:#ebebeb;color:#000}
+</style>
+<dialog id="reach" aria-labelledby="rn"><b id="rn"></b><p id="rt"></p><div class="row"><button class="btn red" type="button" id="rc">Copy number</button><button class="btn lt" type="button" id="rm">Copy message</button><button class="btn lt" type="button" id="rx">Close</button></div></dialog>
+<script>{
+// Call and WhatsApp links open the phone's own apps. Inside a preview frame that can be blocked,
+// so if the page is still showing a moment later, offer the number to copy instead.
+const g=i=>document.getElementById(i),box=g('reach');let num='',msg='';
+const cp=(b,get)=>{const was=b.textContent;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(get());b.textContent='Copied'}catch{b.textContent='Press and hold to copy'}setTimeout(()=>b.textContent=was,1800)})};
+cp(g('rc'),()=>num);cp(g('rm'),()=>msg);g('rx').addEventListener('click',()=>box.close());
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="tel:"],a[href^="https://wa.me/"]');if(!a||self===top)return;
+  const u=new URL(a.href),call=u.protocol==='tel:',d=(call?a.href:u.pathname).replace(/\D/g,'').slice(-10);
+  msg=call?'':u.searchParams.get('text')||'';num=d?'+91 '+d.slice(0,5)+' '+d.slice(5):'';
+  setTimeout(()=>{if(document.hidden||box.open)return;
+    g('rn').textContent=num||'Driver message';
+    g('rt').textContent=call?'If the phone app did not open, copy this number and dial it.':'If WhatsApp did not open, copy this and paste it there.';
+    g('rc').hidden=!num;g('rc').style.display=num?'':'none';g('rm').style.display=msg?'':'none';box.showModal()},1300);
+});
+}</script>
+<script type="module">
+import * as S from "../assets/store.js";
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const F=['name','mobile','trip','way','from','to','date','time','people','car','fare','paid','status','notes'];
+const BLANK={trip:'Outstation trip',way:'One way',from:'Rajampet',people:'4',status:'new'};
+const ST={new:'To confirm',confirmed:'Confirmed',done:'Completed',cancelled:'Cancelled'};
+const TABS=[['open','Open trips',b=>b.status==='new'||b.status==='confirmed'],['done','Completed',b=>b.status==='done'],['cancelled','Cancelled',b=>b.status==='cancelled']];
+const SAMPLE='Hello SLV Tours & Travels, I need a car.\nTrip: Outstation trip, round trip\nFrom: Rajampet\nTo: Tirupati\nDate: @\nPick-up time: 5:30 am\nPassengers: 4\nName: Sample customer\nMobile: 90000 00555';
+let rows=new Map(),tab='open',edit=null,store=null,ready=false;const busy=new Set();
+const pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const rs=n=>'₹'+Number(n||0).toLocaleString('en-IN'),num=v=>Math.max(0,Math.round(Number(v)||0));
+const dl=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const tl=t=>{if(!t)return'';const[h,m]=t.split(':').map(Number);return(h%12||12)+':'+pad(m)+(h<12?' am':' pm')};
+const ph=s=>{const d=String(s||'').replace(/\D/g,'');return d.length===10?'91'+d:d.length===11&&d[0]==='0'?'91'+d.slice(1):d.length>=11?d:''};
+const showPh=s=>{const d=ph(s);return d.length===12&&d.startsWith('91')?d.slice(2,7)+' '+d.slice(7):String(s||'')};
+const say=(t)=>{$('note').textContent=t;$('note').hidden=!t};
+
+function parse(t){
+  const o={...BLANK},get=k=>(t.match(new RegExp('^[\\s*]*'+k+'[\\s*]*:[ \\t]*(.+)$','im'))||[])[1]?.replace(/\*/g,'').trim()||'';
+  const tr=get('Trip');for(const x of $('trip').options)if(tr.toLowerCase().startsWith(x.text.toLowerCase()))o.trip=x.text;
+  if(/round/i.test(tr))o.way='Round trip';
+  o.from=get('From')||(tr?'':'Rajampet');o.to=get('To');o.name=get('Name');
+  const d=get('Date').match(/(\d{1,2})\s+([a-z]{3})[a-z]*,?\s+(\d{4})/i);
+  if(d){const m='janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(d[2].toLowerCase())/3;if(Number.isInteger(m)&&m>=0)o.date=`${d[3]}-${pad(m+1)}-${pad(d[1])}`}
+  const h=get('Pick-up time').match(/(\d{1,2}):(\d{2})\s*([ap])?/i);
+  if(h)o.time=pad(h[3]?(+h[1]%12)+(/p/i.test(h[3])?12:0):+h[1])+':'+h[2];
+  const p=get('Passengers');if(p)o.people=/more/i.test(p)||+p>4?'More than 4':String(+p||4);
+  o.mobile=get('Mobile')||(t.match(/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/)||[''])[0];
+  if(!tr&&!o.to)o.notes=t.trim();
+  return o;
+}
+function card(id,b){
+  const p=ph(b.mobile),bal=num(b.fare)-num(b.paid),route=[b.from,b.to].filter(Boolean).join(' to ')||b.trip;
+  const info=`Trip: ${b.trip}, ${(b.way||'').toLowerCase()}\nFrom: ${b.from||'-'}\nTo: ${b.to||'-'}\nDate: ${b.date?dl(b.date):'to be fixed'}\nPick-up time: ${tl(b.time)||'to be fixed'}`;
+  const cust=`Hello${b.name?' '+b.name:''}, `+({new:'we have your trip request.',confirmed:'your car is confirmed.',done:'thank you for travelling with us.',cancelled:'your trip is cancelled.'})[b.status]+`\n${info}${b.fare?'\nFare: '+rs(b.fare):''}${b.fare&&b.status!=='cancelled'?'\nBalance: '+rs(Math.max(0,bal)):''}\nSLV Tours & Travels, 90005 30353`;
+  const drv=`SLV trip\n${info}\nPassengers: ${b.people}\nCustomer: ${b.name||'-'}, ${showPh(b.mobile)||'-'}${b.car?'\nCar: '+b.car:''}${bal>0?'\nCollect: '+rs(bal):''}${b.notes?'\nNotes: '+b.notes:''}`;
+  const clash=b.car&&b.date&&b.status==='confirmed'&&[...rows].some(([i,x])=>i!==id&&x.car===b.car&&x.date===b.date&&x.status==='confirmed');
+  const next={new:['confirmed','Confirm','blu'],confirmed:['done','Mark completed','blu'],done:['confirmed','Reopen','lt'],cancelled:['new','Reopen','lt']}[b.status];
+  return`<article class="trip"><div class="t">${esc(tl(b.time)||'Time not set')}</div><div><h3>${esc(route)}</h3>
+<p>${esc([b.trip,b.way,b.people+(b.people==='1'?' passenger':' passengers'),b.car].filter(Boolean).join(', '))}</p><p><b>${esc(b.name||'No name')}</b> ${esc(showPh(b.mobile))}</p>
+${b.notes?`<p>${esc(b.notes)}</p>`:''}${clash?`<p class="clash">${esc(b.car)} has another confirmed trip this day.</p>`:''}<span class="st ${esc(b.status)}">${esc(ST[b.status])}</span></div>
+<div class="m">${b.fare?rs(b.fare)+`<small>${bal>0?rs(bal)+' due':'Paid'}</small>`:'<small>No fare yet</small>'}</div>
+<div class="row"><button class="btn ${next[2]}" data-k="next" data-id="${esc(id)}" data-to="${next[0]}">${next[1]}</button>${p?`<a class="btn lt" href="tel:+${p}">Call</a><a class="btn grn" target="_blank" rel="noopener" href="https://wa.me/${p}?text=${encodeURIComponent(cust)}">WhatsApp</a>`:''}${b.status==='confirmed'?`<a class="btn lt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(drv)}">Send to driver</a>`:''}<button class="btn lt" data-k="edit" data-id="${esc(id)}">Edit</button></div></article>`;
+}
+function draw(){
+  if(!ready)return;
+  const all=[...rows],now=day(),mon=now.slice(0,7),live=all.filter(([,b])=>b.status==='confirmed'||b.status==='done');
+  $('s1').textContent=all.filter(([,b])=>b.date===now&&b.status!=='cancelled').length;
+  $('s2').textContent=all.filter(([,b])=>b.status==='new').length;
+  $('s3').textContent=rs(live.filter(([,b])=>b.date?.startsWith(mon)).reduce((s,[,b])=>s+num(b.fare),0));
+  $('s4').textContent=rs(live.reduce((s,[,b])=>s+Math.max(0,num(b.fare)-num(b.paid)),0));
+  $('tabs').innerHTML=TABS.map(([k,l,f])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${l} ${all.filter(([,b])=>f(b)).length}</button>`).join('');
+  $('tools').hidden=!all.length;
+  if(!all.length){$('list').innerHTML='<div class="empty"><h2>No trips yet</h2><p>When a customer sends a trip from the website, it arrives in your WhatsApp. Paste that message above, or press Add a trip for a phone booking.</p></div>';return}
+  const q=$('q').value.trim().toLowerCase(),qd=q.replace(/\D/g,''),f=TABS.find(x=>x[0]===tab)[2];
+  const l=all.filter(([,b])=>f(b)&&(!q||[b.name,b.from,b.to,b.trip,b.car,b.notes].join(' ').toLowerCase().includes(q)||qd.length>2&&String(b.mobile).replace(/\D/g,'').includes(qd)));
+  const dir=tab==='open'?1:-1;l.sort(([,a],[,b])=>dir*((a.date||'9999')+(a.time||'')).localeCompare((b.date||'9999')+(b.time||'')));
+  let last=null,h='';
+  for(const[id,b]of l){const g=!b.date?'Date not set':b.date===now?'Today, '+dl(b.date):b.date===day(1)?'Tomorrow, '+dl(b.date):tab==='open'&&b.date<now?'Past date, '+dl(b.date):dl(b.date);if(g!==last)h+=`<h2>${esc(g)}</h2>`;last=g;h+=card(id,b)}
+  $('list').innerHTML=h||'<div class="empty"><p>'+(q?'No trip matches this search.':'No trips here.')+'</p></div>';
+}
+const vals=()=>Object.fromEntries(F.map(k=>[k,$(k).value]));
+function open(id,b){edit=id;for(const k of F)$(k).value=b[k]??'';for(const k of['trip','way','people','status'])if(!$(k).value)$(k).value=BLANK[k];
+  $('dt').textContent=id?'Edit trip':'Add a trip';$('err').hidden=true;$('del').hidden=!id;$('del').textContent='Delete';$('del').className='btn lt';if(!$('dlg').open)$('dlg').showModal();}
+async function put(id,b){if(busy.has(id))return false;busy.add(id);try{await store.save(id,b);return true}catch(e){return false}finally{busy.delete(id)}}
+$('add').addEventListener('click',()=>open(null,BLANK));
+$('close').addEventListener('click',()=>$('dlg').close());$('dlg').addEventListener('close',()=>{edit=null});
+$('read').addEventListener('click',()=>{const t=$('paste').value;if(!t.trim())return $('paste').focus();open(null,parse(t))});
+$('sample').addEventListener('click',()=>{$('paste').value=SAMPLE.replace('@',new Date(day(1)+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}));$('read').click()});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const b=vals(),bad=m=>{$('err').textContent=m;$('err').hidden=false};
+  for(const k of['name','mobile','from','to','notes'])b[k]=b[k].trim();
+  if(!b.name&&!b.mobile)return bad('Add a customer name or mobile number.');
+  if(b.mobile&&!ph(b.mobile))return bad('Check the mobile number. It needs 10 digits.');
+  b.fare=num(b.fare);b.paid=num(b.paid);if(b.paid>b.fare)return bad('Paid is more than the fare. Check both amounts.');
+  if(!store)return bad('Trips cannot be saved yet. See the note on the page.');
+  Object.assign(b,{uid:rows.get(edit)?.uid||'',email:rows.get(edit)?.email||''});const id=edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7);b.made=rows.get(id)?.made||Date.now();
+  $('save').disabled=true;const ok=await put(id,b);$('save').disabled=false;
+  if(!ok)return bad('Not saved. Check your connection and press Save trip again.');
+  if(!edit)$('paste').value='';tab=TABS.find(t=>t[2](b))[0];$('dlg').close();draw()});
+$('del').addEventListener('click',async()=>{const d=$('del');if(d.textContent!=='Delete for good?'){d.textContent='Delete for good?';d.className='btn red';return}
+  try{await store.del(edit);$('dlg').close();draw()}catch{$('err').textContent='Not deleted. Try again.';$('err').hidden=false}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;draw();$('tabs').querySelector('[aria-pressed=true]').focus()}});
+$('q').addEventListener('input',draw);
+$('list').addEventListener('click',async e=>{const b=e.target.closest('[data-k]');if(!b)return;const r=rows.get(b.dataset.id);if(!r)return;
+  if(b.dataset.k==='edit')return open(b.dataset.id,r);
+  b.disabled=true;if(!await put(b.dataset.id,{...r,status:b.dataset.to})){b.disabled=false;say('Not saved. Check your connection and try again.')}else draw()});
+
+function gate(h){ready=false;for(const k of['sum','in','tools','add'])$(k).hidden=true;$('list').innerHTML=`<div class="empty">${h}</div>`}
+function begin(s){store=s;for(const k of['sum','in','add'])$(k).hidden=false;
+  return s.watch(m=>{rows=new Map(m);ready=true;draw();const n=[...rows.values()].filter(b=>b.status==='new').length;if(navigator.setAppBadge)(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})},
+    ()=>{store=null;say('The bookings cannot be reached now. Check your internet connection and open the app again.')})}
+S.installer($('inst'));
+$('out').addEventListener('click',()=>S.logOut());
+if(!S.cloud){const s=S.allTrips();begin(s);say(s.ok?'Owner login is not switched on yet. Trips you add here are saved only on this device.':'This browser cannot save. Trips disappear when you close the page.')}
+else{
+  let stop=null;gate('<p>Opening the owner desk…</p>');
+  try{await S.init();S.onUser(u=>{stop?.();stop=null;rows=new Map();$('out').hidden=!u;say('');
+    if(S.isOwner(u)){stop=begin(S.allTrips());return}
+    gate(u?`<h2>This account is not the owner</h2><p>You are logged in as ${esc(u.email)}. Log out, then use the owner’s Google account. To book a car, use the <a href="../app/">customer app</a>.</p>`
+      :'<h2>Owner login</h2><p>Use the owner’s Google account to see the bookings.</p><p style="margin-top:16px"><button class="btn blu" id="goog" type="button">Continue with Google</button></p><p class="clash" id="lerr" role="alert"></p>');
+    $('goog')?.addEventListener('click',()=>S.google().catch(e=>{$('lerr').textContent=S.explain(e)}))})}
+  catch{gate('<h2>No connection</h2><p>Check your internet connection and open the app again.</p>')}
+}
+</script>
+</body></html>

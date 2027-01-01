@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Replace with the owner's Google account. It must match ownerEmail in assets/config.js.
+    function owner() { return signedIn() && request.auth.token.email_verified == true && request.auth.token.email == 'OWNER_EMAIL_HERE'; }
+    function text(d, k, n) { return d[k] is string && d[k].size() <= n; }
+    match /trips/{id} {
+      allow read: if owner() || (signedIn() && resource.data.uid == request.auth.uid);
+      // A customer can only send a new request in their own name, with no fare filled in.
+      allow create: if owner() || (signedIn()
+        && request.resource.data.keys().hasOnly(['name','mobile','trip','way','from','to','date','time','people','car','fare','paid','status','notes','made','uid','email'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'new'
+        && request.resource.data.fare == 0 && request.resource.data.paid == 0 && request.resource.data.car == ''
+        && request.resource.data.made is number
+        && text(request.resource.data,'name',80) && text(request.resource.data,'mobile',20) && text(request.resource.data,'trip',40) && text(request.resource.data,'way',20)
+        && text(request.resource.data,'from',120) && text(request.resource.data,'to',120) && text(request.resource.data,'date',10) && text(request.resource.data,'time',5)
+        && text(request.resource.data,'people',12) && text(request.resource.data,'notes',500) && text(request.resource.data,'email',200));
+      // After that, a customer can only cancel. The owner can change everything.
+      allow update: if owner() || (signedIn() && resource.data.uid == request.auth.uid && resource.data.status in ['new','confirmed']
+        && request.resource.data.status == 'cancelled' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if owner();
+    }
+  }
+}
