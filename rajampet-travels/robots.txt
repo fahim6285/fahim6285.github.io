@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://fahim6285.github.io/rajampet-travels/sitemap.xml
