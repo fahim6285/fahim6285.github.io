@@ -29,7 +29,7 @@ window.SITE = {
     impact: "Citations by database",
     split: "What I have published",
     pubs: "Selected journal papers",
-    asof: "Figures from my GitHub profile, December 2026.",
+    asof: "Figures from each profile page, January 2027.",
     books: "Books and patents",
     booksub: "Books",
     patents: "Published Indian patent applications",
@@ -101,8 +101,9 @@ window.SITE = {
     { n: "Computer vision", d: "Fusion, segmentation and remote sensing" }
   ],
   impact: [
-    { n: "Google Scholar", c: 942, d: "h-index 17, i10-index 25" },
-    { n: "Scopus", c: 676, d: "h-index 15, 160 documents" },
+    { n: "Google Scholar", c: 947, d: "h-index 17, i10-index 25" },
+    { n: "Scopus", c: 679, d: "h-index 15, 160 documents" },
+    { n: "OpenAlex", c: 775, d: "h-index 16, 174 works" },
     { n: "Vidwan (Crossref)", c: 576, d: "h-index 14, 161 publications" },
     { n: "Web of Science", c: 127, d: "h-index 7, 44 publications" }
   ],
