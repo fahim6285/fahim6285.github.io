@@ -29,7 +29,7 @@ window.SITE = {
     impact: "Citations by database",
     split: "What I have published",
     pubs: "Selected journal papers",
-    asof: "Figures from each profile page, January 2027.",
+    asof: "Figures from each profile page, January 2027. Global publication rank D4, better than 68% of Health Sciences researchers (scientometrics.org/global, OpenAlex data, accessed 2 January 2027). Method: Győrffy B. et al., Scientometrics, 2026, doi:10.1007/s11192-026-05608-y.",
     books: "Books and patents",
     booksub: "Books",
     patents: "Published Indian patent applications",
