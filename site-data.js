@@ -108,14 +108,14 @@ window.SITE = {
     { n: "Google Scholar", c: 947, d: "h-index 17, i10-index 25. Since 2022: 744 citations, h-index 15, i10-index 20", u: "https://scholar.google.co.in/citations?user=B4I1BEEAAAAJ" },
     { n: "OpenAlex", c: 775, d: "h-index 16, i10-index 22, 174 works", u: "https://openalex.org/A5070476085" },
     { n: "Scopus", c: 679, d: "h-index 15, 160 documents, cited by 532 documents, 317 co-authors", u: "https://www.scopus.com/authid/detail.uri?authorId=36634845000" },
-    { n: "Vidwan (Crossref)", c: 577, d: "h-index 14, 161 publications", u: "https://vidwan.inflibnet.ac.in/profile/156068" },
+    { n: "Vidwan (Crossref)", c: 577, d: "h-index 14, 161 publications: 23 articles, 16 books, 38 chapters, 84 proceedings", u: "https://vidwan.inflibnet.ac.in/profile/156068" },
     { n: "Web of Science", c: 127, d: "h-index 7, 44 documents, 22 in the Core Collection, 122 citing articles, 7 verified peer reviews", u: "https://www.webofscience.com/wos/author/record/E-1058-2016" }
   ],
   profiles: [
     { src: "img/profiles/google-scholar.jpg", c: "Google Scholar" },
     { src: "img/profiles/openalex.jpg", c: "OpenAlex" },
     { src: "img/profiles/scopus.jpg", c: "Scopus" },
-    { src: "img/profiles/vidwan.jpg", c: "Vidwan" },
+    { src: "img/profiles/vidwan-profile.jpg", c: "Vidwan" },
     { src: "img/profiles/web-of-science.jpg", c: "Web of Science" }
   ],
   split: [
