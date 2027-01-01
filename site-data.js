@@ -29,7 +29,8 @@ window.SITE = {
     impact: "Citations by database",
     split: "What I have published",
     pubs: "Selected journal papers",
-    asof: "Figures from each profile page, January 2027. Global publication rank D4, better than 68% of Health Sciences researchers (scientometrics.org/global, OpenAlex data, accessed 2 January 2027). Method: Győrffy B. et al., Scientometrics, 2026, doi:10.1007/s11192-026-05608-y.",
+    asof: "Figures from each profile page, accessed 2 January 2027.",
+    cards: "Profile pages",
     books: "Books and patents",
     booksub: "Books",
     patents: "Published Indian patent applications",
@@ -43,9 +44,12 @@ window.SITE = {
     chairsub: "Session chair",
     talksub: "Invited talks",
     rolesub: "Other conference and jury roles",
-    awards: "Awards and funded projects",
+    awards: "Rankings, awards and funded projects",
     ranks: "ScholarGPS world rankings",
     ranks1: "From the 2024 and 2026 editions.",
+    global: "Global publication rank",
+    global1: "From scientometrics.org, comparing researchers of the same career length. D1 is the best of ten groups.",
+    global2: "OpenAlex data, accessed 2 January 2027. Method: Győrffy B. et al., Scientometrics, 2026, doi:10.1007/s11192-026-05608-y.",
     award1: "Award",
     funded: "Funded project",
     contact: "Get in touch",
@@ -101,11 +105,17 @@ window.SITE = {
     { n: "Computer vision", d: "Fusion, segmentation and remote sensing" }
   ],
   impact: [
-    { n: "Google Scholar", c: 947, d: "h-index 17, i10-index 25" },
-    { n: "Scopus", c: 679, d: "h-index 15, 160 documents" },
-    { n: "OpenAlex", c: 775, d: "h-index 16, 174 works" },
-    { n: "Vidwan (Crossref)", c: 576, d: "h-index 14, 161 publications" },
-    { n: "Web of Science", c: 127, d: "h-index 7, 44 publications" }
+    { n: "Google Scholar", c: 947, d: "h-index 17, i10-index 25. Since 2022: 744 citations, h-index 15, i10-index 20", u: "https://scholar.google.co.in/citations?user=B4I1BEEAAAAJ" },
+    { n: "OpenAlex", c: 775, d: "h-index 16, i10-index 22, 174 works", u: "https://openalex.org/A5070476085" },
+    { n: "Scopus", c: 679, d: "h-index 15, 160 documents, cited by 532 documents, 317 co-authors", u: "https://www.scopus.com/authid/detail.uri?authorId=36634845000" },
+    { n: "Vidwan (Crossref)", c: 576, d: "h-index 14, 161 publications", u: "https://vidwan.inflibnet.ac.in/profile/156068" },
+    { n: "Web of Science", c: 127, d: "h-index 7, 44 documents, 22 in the Core Collection, 122 citing articles, 7 verified peer reviews", u: "https://www.webofscience.com/wos/author/record/E-1058-2016" }
+  ],
+  profiles: [
+    { src: "img/profiles/google-scholar.jpg", c: "Google Scholar" },
+    { src: "img/profiles/openalex.jpg", c: "OpenAlex" },
+    { src: "img/profiles/scopus.jpg", c: "Scopus" },
+    { src: "img/profiles/web-of-science.jpg", c: "Web of Science" }
   ],
   split: [
     { n: "Conference papers", c: 113 },
@@ -126,17 +136,19 @@ window.SITE = {
     { t: "Hybrid model for analysis of abnormalities in diabetic cardiomyopathy and diabetic retinopathy related images", a: "F. Shaik, A. K. Sharma, S. M. Ahmed", j: "SpringerPlus", y: "2016", u: "https://doi.org/10.1186/s40064-016-2152-2" }
   ],
   books: [
-    { t: "Innovative Paradigms in Oncology", p: "Wiley-Scrivener", y: "2026", u: "https://www.wiley.com/en-us/shop/general-introductory-computer-science/innovative-paradigms-in-oncology-p-9781394389780" },
-    { t: "Integration of Internet of Things and Machine Learning", p: "CRC Press, Taylor & Francis", y: "2026", u: "https://doi.org/10.1201/9781003634768" },
-    { t: "An Advanced Computing Approach for Wireless Communication Systems – RIS", p: "Taneesha Publishers", y: "2023", u: "" },
-    { t: "Textbook of Deep Learning", p: "AGAR Publications", y: "2022", u: "" },
-    { t: "Image Processing: Algorithms and Applications", p: "Orange Books Publication", y: "2020", u: "" },
-    { t: "Computational Methods in Molecular Imaging Technologies", p: "Springer", y: "2017", u: "https://doi.org/10.1007/978-981-10-4636-0" },
-    { t: "Computer Vision Techniques in Medical Imaging", p: "Educreation Publishing", y: "2017", u: "" },
-    { t: "Signal and Image Processing in Medical Applications", p: "Springer", y: "2016", u: "https://doi.org/10.1007/978-981-10-0690-6" },
-    { t: "Image Processing in Diabetic Related Causes", p: "Springer", y: "2015", u: "https://doi.org/10.1007/978-981-287-624-9" },
-    { t: "Retinal Vessel Classification via Image Processing", p: "VSRD Academic Publishing", y: "2015", u: "" },
-    { t: "Medical Imaging in Diabetes, Vol. 1: A Technical Approach", p: "Cinnamonteal Publishing", y: "2011", u: "" }
+    { t: "Innovative Paradigms in Oncology", a: "Edited by Mudassir Khan, Shaik Karimullah, Fahimuddin Shaik, Surajit Mondal and Paulami Ghosh", p: "Wiley-Scrivener", y: "2026", i: "978-1-394-38978-0", u: "https://www.wiley.com/en-us/shop/general-introductory-computer-science/innovative-paradigms-in-oncology-p-9781394389780", img: "img/books/innovative-paradigms-oncology.jpg" },
+    { t: "Integration of Internet of Things and Machine Learning", a: "Edited by Mudassir Khan, Fahimuddin Shaik, Shaik Karimullah and Suman Lata Tripathi", p: "CRC Press, Taylor & Francis", y: "2026", i: "978-1-003-63476-8", u: "https://doi.org/10.1201/9781003634768", img: "img/books/iot-machine-learning.jpg" },
+    { t: "An Advanced Computing Approach for Wireless Communication Systems – RIS", a: "Fahimuddin Shaik, D. Vishnuvardhan, Shaik Karimullah, Nagari Naveen Kumar", p: "Taneesha Publishers", y: "2023", i: "978-81-19580-48-4", u: "", img: "img/books/wireless-communication-ris.jpg" },
+    { t: "Textbook of Deep Learning", a: "Dhiren Pandit, M. Praneesh, Sujatha Gaddam, Fahimuddin Shaik, Tejashree Tejpal Moharekar, A. Clementking, S. Rani", p: "AGAR Publications", y: "2022", i: "978-93-91387-59-4", u: "", img: "img/books/textbook-deep-learning.jpg" },
+    { t: "Image Processing: Algorithms and Applications", a: "Fahimuddin Shaik, Shaik Bajidvali, K. Suresh Babu, K. Riyazuddin", p: "Orange Books Publication", y: "2020", i: "978-81-945405-7-1", u: "", img: "img/books/image-processing-algorithms.jpg" },
+    { t: "Evaluating OFDM with LTE", a: "K. Riyazuddin, B. Abdul Rahim, Fahimuddin Shaik", p: "VSRD Academic Publishing", y: "2017", i: "978-93-86258-84-7", u: "", img: "img/books/ofdm-lte.jpg" },
+    { t: "Image Processing Simplified", a: "C. Venkatesh, Polaiah Bojja, Fahimuddin Shaik", p: "VSRD Academic Publishing", y: "2017", i: "978-93-86258-76-2", u: "", img: "img/books/image-processing-simplified.jpg" },
+    { t: "Computational Methods in Molecular Imaging Technologies", a: "Vinit Kumar Gunjan, Fahimuddin Shaik, C. Venkatesh, M. Amarnath", p: "Springer", y: "2017", i: "978-981-10-4635-3", u: "https://doi.org/10.1007/978-981-10-4636-0", img: "img/books/molecular-imaging.jpg" },
+    { t: "Computer Vision Techniques in Medical Imaging", a: "", p: "Educreation Publishing", y: "2017", i: "978-1-5457-0834-7", u: "", img: "" },
+    { t: "Signal and Image Processing in Medical Applications", a: "Amit Kumar, Fahimuddin Shaik, B. Abdul Rahim, D. Sravan Kumar", p: "Springer", y: "2016", i: "978-981-10-0689-0", u: "https://doi.org/10.1007/978-981-10-0690-6", img: "img/books/signal-image-medical.jpg" },
+    { t: "Image Processing in Diabetic Related Causes", a: "Amit Kumar, Fahimuddin Shaik", p: "Springer", y: "2015", i: "978-981-287-623-2", u: "https://doi.org/10.1007/978-981-287-624-9", img: "img/books/diabetic-related-causes.jpg" },
+    { t: "Retinal Vessel Classification via Image Processing", a: "", p: "VSRD Academic Publishing", y: "2015", i: "978-81-931580-1-2", u: "", img: "" },
+    { t: "Medical Imaging in Diabetes, Vol. 1: A Technical Approach", a: "", p: "Cinnamonteal Publishing", y: "2011", i: "978-93-81542-24-8", u: "", img: "" }
   ],
   patents: [
     { t: "Computer-implemented system for analyzing human brain images using functional imaging data", p: "202041011316", y: "2020" },
@@ -226,6 +238,11 @@ window.SITE = {
     { c: "Top 1.81%", n: "Diabetic retinopathy", d: "Rank 720 of 39,778" },
     { c: "Top 2.08%", n: "Overall field productivity", d: "" }
   ],
+  global: [
+    { c: "D4", n: "Health Sciences", d: "Better than 68% of researchers" },
+    { c: "64%", n: "All fields", d: "Better than this share of researchers" },
+    { c: "60%", n: "Computer vision and pattern recognition", d: "Better than this share of researchers" }
+  ],
   gallery: [
     { src: "img/aishe-workshop.jpg", c: "AISHE state-level workshop for university nodal officers, Vijayawada, 26 October 2026" },
     { src: "img/fahim.jpg", c: "Portrait" }
@@ -234,6 +251,6 @@ window.SITE = {
     { y: "2023", t: "Research Excellence Award", p: "AGAR, Tamil Nadu" }
   ],
   funded: [
-    { t: "Feature extraction from medical images related to tuberculosis bacilli and study of ADR on quality of TB patient life undergoing short course observed treatment", p: "DST-SERB Early Career Research Award, Government of India. Co-Principal Investigator. Grant ECR/2016/000426, ₹34.6 lakh, sanctioned August 2016." }
+    { t: "Feature extraction from medical images related to tuberculosis bacilli and study of ADR on quality of TB patient life undergoing short course observed treatment", p: "DST-SERB Early Career Research Award, Government of India. Co-Principal Investigator. File no. ECR/2016/000426, ₹34,62,480, sanctioned 30 August 2016, 3 years, completed.", img: "img/projects/dst-serb-ecra.jpg" }
   ]
 };

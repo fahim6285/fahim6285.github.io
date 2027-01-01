@@ -84,6 +84,14 @@ header nav a{flex:none;color:var(--hdt);text-decoration:none;padding:12px 11px;w
 <style>
 .areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin:34px 0 56px}.areas li span{display:block;color:var(--dim)}@media(max-width:700px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bars{margin-top:20px;display:grid;gap:16px}.bars li div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.bars b{font:700 30px/1 "Familjen Grotesk"}.bars i{display:block;height:14px;background:var(--hot);margin:7px 0 4px;border-radius:0 3px 3px 0;min-width:4px}.bars small{color:var(--dim);font-size:15px}.bars.c2 i{background:var(--cool)}[data-look=dark] .bars.c2 i{background:#4f9db1}
+.zoom{display:block;cursor:zoom-in}.zoom img{width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 1px var(--line),0 6px 18px #0000001f;transition:transform .25s}.zoom:hover img{transform:translateY(-4px)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}.cards li>span{display:block;margin-top:10px;font-weight:600}@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:34px 20px;margin-top:22px}.cov{aspect-ratio:5/8;display:flex;align-items:flex-end;margin-bottom:12px}.cov .zoom{width:100%}.cov .tile{width:100%;height:100%;padding:16px 14px;border-radius:6px;background:var(--cool);color:#fff;font:700 18px/1.2 "Familjen Grotesk",sans-serif;overflow-wrap:break-word}
+.shelf .yr{display:block}.shelf b{display:block;font-weight:600;font-size:17px;line-height:1.3}.shelf p{color:var(--dim);font-size:15px;line-height:1.4;margin-top:5px}
+@media(min-width:821px){.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,72px)}}
+.rk{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px clamp(28px,5vw,64px);align-items:start;margin-top:32px}.rk+.rk{border-top:1px solid #0000003a;padding-top:36px}.rk .ranks{margin:26px 0 20px}.rk+.rk+.two{margin-top:48px}@media(max-width:760px){.rk{grid-template-columns:minmax(0,1fr)}.rk>.zoom{width:min(230px,60vw)}}
+.hot .rows .zoom{margin-top:16px;max-width:520px}
+#lb{border:0;padding:0;background:transparent;max-width:min(96vw,900px);max-height:96vh;overflow:auto}#lb::backdrop{background:#000c}#lb img{display:block;max-width:100%;max-height:calc(96vh - 60px);margin:0 auto;border-radius:6px;background:#fff}#lb button{display:block;margin:0 auto 10px;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#fff;color:#1c2429;font-weight:600;cursor:pointer}
 .note{font-size:15px;color:var(--dim);margin-top:20px}
 .pubs{margin-top:18px}.pubs li,.rows li{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 20px;padding:17px 0;border-top:1px solid var(--line)}.pubs li{grid-template-columns:64px minmax(0,1fr)}
 .yr{font:700 18px/1.4 "Familjen Grotesk";color:var(--num)}.pubs .ti{font-weight:600;font-size:18px;line-height:1.4}.pubs p,.rows p{color:var(--dim)}.rows b{font-weight:600;font-size:18px;line-height:1.35;display:block}.rows.n li{grid-template-columns:56px minmax(0,1fr)}
@@ -131,7 +139,8 @@ footer{background:var(--cool);color:#fff;padding:0 max(5vw,18px) 40px;font-size:
   <h3>Save</h3><p id="how"></p>
   <div class="r"><button id="undo">Undo</button><button id="reset">Start again</button><button class="pri" id="save">Download site-data.js</button></div>
 </aside>
-<script src="site-data.js"></script>
+<dialog id="lb" aria-label="Enlarged picture"><button>Close</button><img alt=""></dialog>
+<script src="site-data.js?v=20270102"></script>
 <script>
 {
 const $=i=>document.getElementById(i),BASE=JSON.stringify(window.SITE),LIVE=/github\.io$/.test(location.hostname);
@@ -147,7 +156,8 @@ const repo=r=>`https://github.com/fahim6285/${encodeURIComponent(r)}`,page=r=>`h
 const face=()=>{const p=S.photo;return p.src?`<div class="face ${p.shape=='square'?'square':'circle'}"><img src="${E(p.src)}" alt="${E(S.name)}" style="object-position:50% ${+p.y}%;transform:scale(${+p.zoom||1});transform-origin:50% ${+p.y}%"></div>`:''};
 const shots=new Set(JSON.parse(BASE).apps.map(a=>a.r));
 const link=(o,p,k='t')=>url(o.u)&&!ed?`<a href="${url(o.u)}">${E(o[k])}</a>`:T(p+k,o[k]);
-const bars=(l,c='')=>{const m=Math.max(...S[l].map(o=>+o.c||0),1);return `<ul class="bars ${c}">`+L(l,(o,p)=>`<div>${T(p+'n',o.n)}<b data-p="${p}c">${E(o.c)}</b></div><i style="width:${(+o.c||0)/m*100}%"></i>${o.d!=null?T(p+'d',o.d,'small'):''}`)+'</ul>'};
+const zoom=(src,alt)=>src?`<a class="zoom" href="${E(src)}" aria-label="Enlarge: ${E(alt)}"><img src="${E(src)}" alt="${E(alt)}" loading="lazy"></a>`:'';
+const bars=(l,c='')=>{const m=Math.max(...S[l].map(o=>+o.c||0),1);return `<ul class="bars ${c}">`+L(l,(o,p)=>`<div>${link(o,p,'n')}<b data-p="${p}c">${E(o.c)}</b></div><i style="width:${(+o.c||0)/m*100}%"></i>${o.d!=null?T(p+'d',o.d,'small'):''}`)+'</ul>'};
 const V={
 about:()=>`<section class="band" id="about"><div class="in ab"><div>${H('about')}${S.photo.place=='about'?face():''}</div><div>${H('about1','p')}${H('about2','p')}${H('tools','p','sm')}</div></div></section>`,
 apps:()=>{const ks=['All',...new Set(S.apps.map(a=>a.k))];return `<section class="band" id="apps" style="padding-top:20px"><div class="in">${H('apps')}${H('apps1','p','lead')}
@@ -157,10 +167,11 @@ apps:()=>{const ks=['All',...new Set(S.apps.map(a=>a.k))];return `<section class
 <section class="band" id="more"><div class="in">${H('more','h3')}<ul class="more">${L('more',(o,p)=>`<a href="${repo(o.r)}">${E(o.r)}</a>${T(p+'d',o.d)}`)}${fresh.map(o=>`<li><a href="${repo(o.r)}">${E(o.r)}</a><span>${E(o.d)}</span></li>`).join('')}</ul></div></section>`},
 research:()=>`<section class="band soft" id="research"><div class="in">${H('research')}<ul class="areas">${L('areas',(o,p)=>T(p+'n',o.n,'h3')+T(p+'d',o.d))}</ul>${add('areas','research area')}
 <div class="two"><div>${H('impact','h3')}${bars('impact')}</div><div>${H('split','h3')}${bars('split','c2')}</div></div>${H('asof','p','note')}
+<div style="margin-top:48px">${H('cards','h3')}<ul class="cards">${S.profiles.map(o=>`<li>${zoom(o.src,o.c+' profile with citation figures')}<span>${E(o.c)}</span></li>`).join('')}</ul></div>
 <div style="margin-top:56px">${H('pubs','h3')}<ul class="pubs">${L('pubs',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div><span class="ti">${link(o,p)}</span><p>${T(p+'a',o.a)}, ${T(p+'j',o.j)}</p></div>`)}</ul>${add('pubs','paper')}
 <p style="margin-top:22px"><a href="${url(S.contact.scopus)}">All papers on Scopus</a> &nbsp; <a href="${url(S.contact.orcid)}">ORCID record</a></p></div></div></section>`,
-books:()=>`<section class="band" id="books"><div class="in">${H('books','h2')}<div class="two" style="margin-top:32px"><div>${H('booksub','h3','sub')}<ul class="rows n">${L('books',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div><b>${link(o,p)}</b>${T(p+'p',o.p,'p')}</div>`)}</ul>${add('books','book')}</div>
-<div>${H('patents','h3','sub')}<ul class="rows n">${L('patents',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}<p>Application ${T(p+'p',o.p)}</p></div>`)}</ul>${add('patents','patent')}</div></div></div></section>`,
+books:()=>`<section class="band" id="books"><div class="in">${H('books','h2')}<div style="margin-top:32px">${H('booksub','h3','sub')}<ul class="shelf">${L('books',(o,p)=>`<div class="cov">${zoom(o.img,'Cover of '+o.t)||`<span class="tile">${E(o.t)}</span>`}</div>${T(p+'y',o.y,'span','yr')}<b>${link(o,p)}</b>${o.a||ed?T(p+'a',o.a,'p'):''}${T(p+'p',o.p,'p')}${o.i||ed?`<p>ISBN ${T(p+'i',o.i)}</p>`:''}`)}</ul>${add('books','book')}</div>
+<div style="margin-top:56px">${H('patents','h3','sub')}<ul class="rows n cols">${L('patents',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}<p>Application ${T(p+'p',o.p)}</p></div>`)}</ul>${add('patents','patent')}</div></div></div></section>`,
 career:()=>`<section class="band soft" id="career"><div class="in">${H('career')}<div class="two" style="margin-top:32px"><div>${H('posts','h3','sub')}<ul class="rows">${L('career',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('career','position')}</div>
 <div>${H('ieee','h3','sub')}<ul class="rows">${L('ieee',(o,p)=>`${T(p+'y',o.y,'span','yr')}${T(p+'t',o.t,'b')}`)}</ul>${add('ieee','role')}</div></div>
 <div style="margin-top:52px">${H('guide','h3')}<ul class="nums">${L('guide',(o,p)=>T(p+'c',o.c,'div','big')+T(p+'n',o.n))}</ul></div></div></section>`,
@@ -169,10 +180,11 @@ service:()=>`<section class="band" id="service"><div class="in">${H('service')}<
 <div class="two" style="margin-top:44px"><div>${H('talksub','h3','sub')}<ul class="rows n">${L('talks',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('talks','talk')}</div>
 <div>${H('rolesub','h3','sub')}<ul class="rows n">${L('roles',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('roles','role')}</div></div></div></section>`,
 gallery:()=>`<section class="band" id="gallery"><div class="in">${H('gallery')}<ul class="gal">${L('gallery',(o,p)=>`<figure><img src="${E(o.src)}" alt="${E(o.c)}" loading="lazy">${T(p+'c',o.c,'figcaption')}</figure>`)}</ul></div></section>`,
-awards:()=>`<section class="band hot" id="awards"><div class="in">${H('awards')}<div style="margin-top:32px">${H('ranks','h3')}${H('ranks1','p')}</div><ul class="ranks">${L('ranks',(o,p)=>T(p+'c',o.c,'span','big')+T(p+'n',o.n,'b')+T(p+'d',o.d))}</ul>
+awards:()=>`<section class="band hot" id="awards"><div class="in">${H('awards')}<div class="rk"><div>${H('ranks','h3')}${H('ranks1','p')}<ul class="ranks">${L('ranks',(o,p)=>T(p+'c',o.c,'span','big')+T(p+'n',o.n,'b')+T(p+'d',o.d))}</ul></div>${zoom('img/profiles/scholargps.jpg','ScholarGPS rankings card')}</div>
+<div class="rk"><div>${H('global','h3')}${H('global1','p')}<ul class="ranks">${L('global',(o,p)=>T(p+'c',o.c,'span','big')+T(p+'n',o.n,'b')+T(p+'d',o.d))}</ul>${H('global2','p','sm')}</div>${zoom('img/profiles/scientometrics.jpg','scientometrics.org global publication rank card')}</div>
 <div class="two"><div>${H('award1','h3','sub')}<ul class="rows n">${L('awards',(o,p)=>`${T(p+'y',o.y,'span','yr')}<div>${T(p+'t',o.t,'b')}${T(p+'p',o.p,'p')}</div>`)}</ul>${add('awards','award')}</div>
-<div>${H('funded','h3','sub')}<ul class="rows">${S.funded.map((o,i)=>`<li style="grid-template-columns:minmax(0,1fr)"><div>${T(`funded.${i}.t`,o.t,'b')}${T(`funded.${i}.p`,o.p,'p')}</div>${tools('funded',i)}</li>`).join('')}</ul>${add('funded','project')}</div></div></div></section>`};
-const NAV={about:'About',apps:'Apps',research:'Research',books:'Books',career:'Experience',service:'Service',gallery:'Gallery',awards:'Awards'};
+<div>${H('funded','h3','sub')}<ul class="rows">${S.funded.map((o,i)=>`<li style="grid-template-columns:minmax(0,1fr)"><div>${T(`funded.${i}.t`,o.t,'b')}${T(`funded.${i}.p`,o.p,'p')}${zoom(o.img,'Project card: '+o.t)}</div>${tools('funded',i)}</li>`).join('')}</ul>${add('funded','project')}</div></div></div></section>`};
+const NAV={about:'About',apps:'Apps',research:'Research',books:'Books',career:'Experience',service:'Service',gallery:'Gallery',awards:'Rankings'};
 const CON={email:'Email',github:'GitHub',orcid:'ORCID',scopus:'Scopus',scholar:'Google Scholar',linkedin:'LinkedIn'};
 const get=p=>p.split('.').reduce((o,k)=>o?.[k],S),set=(p,v)=>{const k=p.split('.'),l=k.pop();const o=k.reduce((o,x)=>o[x],S);o[l]=typeof o[l]=='number'?(+v.replace(/\D/g,'')||0):v};
 function render(){
@@ -210,6 +222,7 @@ const redo=()=>{render();panel();save()};
 function edit(on){ed=on;$('pan').hidden=!on;$('cz').hidden=on||LIVE;render();if(on)panel()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(b.classList.contains('zoom')&&$('lb').showModal){e.preventDefault();const g=b.querySelector('img'),t=$('lb').querySelector('img');t.src=b.getAttribute('href');t.alt=g.alt;$('lb').showModal();return}
   if(d.k){kind=d.k;render();return}
   if(ed&&b.tagName=='A'&&(e.target.closest('[data-p]'))){e.preventDefault();return}
   if(d.a){snap();const l=S[d.l],i=+d.i;if(d.a=='del')l.splice(i,1);else if(d.a=='up'&&i)l.splice(i-1,0,l.splice(i,1)[0]);else if(d.a=='add'){const o={};for(const k in JSON.parse(BASE)[d.l][0])o[k]=k=='u'?'':k=='y'?String(new Date().getFullYear()):'';['career','ieee','awards','books','pubs','reviews','chairs','talks','roles'].includes(d.l)?l.unshift(o):l.push(o)}redo()}
@@ -232,6 +245,7 @@ document.addEventListener('change',async e=>{const t=e.target;
     c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);
     snap();S.photo.src=c.toDataURL('image/jpeg',.86);S.photo.zoom=1;redo();if(S.photo.place=='top')$('top').scrollIntoView()}catch(x){say('That picture could not be read. Try a JPG or PNG photo.')}t.value=''}
 });
+$('lb').onclick=()=>$('lb').close();
 $('prm').onclick=()=>{snap();S.photo.src='';redo()};
 $('undo').onclick=()=>{if(hist.length){S=JSON.parse(hist.pop());redo()}};
 $('reset').onclick=()=>{snap();S=JSON.parse(BASE);redo();say('Back to the original. Undo brings your changes back.')};
