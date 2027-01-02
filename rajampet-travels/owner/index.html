@@ -2,28 +2,28 @@
 <html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SLV Owner</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#1539c4"><meta name="apple-mobile-web-app-title" content="SLV Owner">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="SLV Owner">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="../assets/owner-192.png"><link rel="apple-touch-icon" href="../assets/owner-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--navy:#0b1c5c;--blue:#1539c4;--red:#d3121f;--yel:#ffc91f;--line:#d3dcf5;--soft:#eaf0ff;--h:"Hanken Grotesk",system-ui,sans-serif}
+:root{--navy:#000;--blue:#000;--red:#b3131d;--line:#e0e0e0;--soft:#f3f3f3;--h:"Hanken Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;color-scheme:light;background:#fff;color:var(--navy);font:400 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}a{color:inherit}
 .band{padding:22px max(4vw,16px)}.in{max-width:1080px;margin:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 18px;border:0;border-radius:8px;font:700 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
-.red{background:var(--red);color:#fff}.grn{background:#0c7a43;color:#fff}.lt{background:#dfe8ff;color:var(--navy)}.blu{background:var(--blue);color:#fff}
+.red{background:var(--red);color:#fff}.grn{background:#0c7a43;color:#fff}.lt{background:#ebebeb;color:var(--navy)}.blu{background:var(--blue);color:#fff}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 label{font-weight:600;display:block}
-input,select,textarea{display:block;width:100%;min-height:48px;margin-top:3px;padding:8px 12px;border:1.5px solid #7f8cc0;border-radius:8px;background:#fff;color:var(--navy);font:400 17px/1.35 "Hanken Grotesk",system-ui,sans-serif}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:3px;padding:8px 12px;border:1.5px solid #8c8c8c;border-radius:8px;background:#fff;color:var(--navy);font:400 17px/1.35 "Hanken Grotesk",system-ui,sans-serif}
 :focus-visible{outline:3px solid #276ef1;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-header{padding-block:10px!important;background:var(--blue);color:#fff}header .btn.blu{background:var(--yel);color:var(--navy)}header .in{display:flex;align-items:center;gap:8px 16px}header img{filter:brightness(0) invert(1);width:58px;height:auto;display:block}
+header{padding-block:10px!important}header .in{display:flex;align-items:center;gap:8px 16px}header img{width:58px;height:auto;display:block}
 header h1{font:700 clamp(18px,3vw,24px)/1.2 var(--h);margin-right:auto}header a{font-weight:600;padding:10px 0;text-underline-offset:4px}
-#sum{background:var(--yel)}#sum dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0}
+#sum{border-block:1px solid var(--line)}#sum dt{color:#545454}.due{color:var(--red)!important;font-weight:600!important}#sum dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:0}
 #sum dt{font-weight:600;line-height:1.3}#sum dd{margin:0;font:700 clamp(23px,3.4vw,34px)/1.25 var(--h);font-variant-numeric:tabular-nums}
 @media(max-width:640px){#sum dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#add{position:fixed;inset:auto 0 0;z-index:4;border-radius:0;min-height:58px}main{padding-bottom:70px}}
@@ -43,10 +43,10 @@ header h1{font:700 clamp(18px,3vw,24px)/1.2 var(--h);margin-right:auto}header a{
 
 <style>
 .tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.tabs{display:flex;gap:6px;flex-wrap:wrap}
-.tabs button{min-height:46px;padding:6px 16px;border:0;border-radius:8px;background:#dfe8ff;color:var(--navy);font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}.tabs [aria-pressed=true]{background:var(--blue);color:#fff}
+.tabs button{min-height:46px;padding:6px 16px;border:0;border-radius:8px;background:#ebebeb;color:var(--navy);font:600 16px/1.2 "Hanken Grotesk",system-ui,sans-serif;cursor:pointer}.tabs [aria-pressed=true]{background:var(--navy);color:#fff}
 #q{margin:0 0 0 auto;max-width:280px}@media(max-width:640px){#q{max-width:none}}
-#note{background:#ffe59a;border-radius:8px;padding:12px 16px;margin-bottom:16px}
-#list h2{font-size:22px;margin:28px 0 0;padding-bottom:6px;border-bottom:4px solid var(--yel)}
+#note{background:#ebebeb;border-radius:8px;padding:12px 16px;margin-bottom:16px}
+#list h2{font-size:22px;margin:28px 0 0;padding-bottom:6px;border-bottom:2px solid #000}
 .trip{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--line)}
 .trip .t{font-weight:700;font-size:23px;line-height:1.25}.trip h3{font-size:21px;line-height:1.3}
 .trip .m{font-weight:700;text-align:right;font-size:21px;line-height:1.3}.trip .m small{display:block;font-weight:400;font-size:16px}
@@ -142,14 +142,14 @@ function card(id,b){
   return`<article class="trip"><div class="t">${esc(tl(b.time)||'Time not set')}</div><div><h3>${esc(route)}</h3>
 <p>${esc([b.trip,b.way,b.people+(b.people==='1'?' passenger':' passengers'),b.car].filter(Boolean).join(', '))}</p><p><b>${esc(b.name||'No name')}</b> ${esc(showPh(b.mobile))}</p>
 ${b.notes?`<p>${esc(b.notes)}</p>`:''}${clash?`<p class="clash">${esc(b.car)} has another confirmed trip this day.</p>`:''}<span class="st ${esc(b.status)}">${esc(ST[b.status])}</span></div>
-<div class="m">${b.fare?rs(b.fare)+`<small>${bal>0?rs(bal)+' due':'Paid'}</small>`:'<small>No fare yet</small>'}</div>
-<div class="row"><button class="btn ${next[2]}" data-k="next" data-id="${esc(id)}" data-to="${next[0]}">${next[1]}</button>${p?`<a class="btn red" href="tel:+${p}">Call</a><a class="btn grn" target="_blank" rel="noopener" href="https://wa.me/${p}?text=${encodeURIComponent(cust)}">WhatsApp</a>`:''}${b.status==='confirmed'?`<a class="btn lt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(drv)}">Send to driver</a>`:''}<button class="btn lt" data-k="edit" data-id="${esc(id)}">Edit</button></div></article>`;
+<div class="m">${b.fare?rs(b.fare)+`<small${bal>0?' class="due"':''}>${bal>0?rs(bal)+' due':'Paid'}</small>`:'<small>No fare yet</small>'}</div>
+<div class="row"><button class="btn ${next[2]}" data-k="next" data-id="${esc(id)}" data-to="${next[0]}">${next[1]}</button>${p?`<a class="btn lt" href="tel:+${p}">Call</a><a class="btn grn" target="_blank" rel="noopener" href="https://wa.me/${p}?text=${encodeURIComponent(cust)}">WhatsApp</a>`:''}${b.status==='confirmed'?`<a class="btn lt" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(drv)}">Send to driver</a>`:''}<button class="btn lt" data-k="edit" data-id="${esc(id)}">Edit</button></div></article>`;
 }
 function draw(){
   if(!ready)return;
   const all=[...rows],now=day(),mon=now.slice(0,7),live=all.filter(([,b])=>b.status==='confirmed'||b.status==='done');
   $('s1').textContent=all.filter(([,b])=>b.date===now&&b.status!=='cancelled').length;
-  $('s2').textContent=all.filter(([,b])=>b.status==='new').length;
+  const nw=all.filter(([,b])=>b.status==='new').length;$('s2').textContent=nw;$('s2').className=nw?'due':'';
   $('s3').textContent=rs(live.filter(([,b])=>b.date?.startsWith(mon)).reduce((s,[,b])=>s+num(b.fare),0));
   $('s4').textContent=rs(live.reduce((s,[,b])=>s+Math.max(0,num(b.fare)-num(b.paid)),0));
   $('tabs').innerHTML=TABS.map(([k,l,f])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${l} ${all.filter(([,b])=>f(b)).length}</button>`).join('');
